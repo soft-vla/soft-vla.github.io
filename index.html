@@ -262,7 +262,7 @@ footer p{margin:4px 0}
     <div class="stats">
       <div class="stat"><b>1.60 mm</b><span>mean error on six held-out tracking shapes</span></div>
       <div class="stat"><b>83.3%</b><span>accuracy after learning three pick-and-place tasks in sequence</span></div>
-      <div class="stat"><b>12 / 23 min</b><span>training per seed (DP: 12–14 h, RDT: 28–88 h)</span></div>
+      <div class="stat"><b>12 / 23 min</b><span>training per seed, tracking / pick-and-place (DP and RDT: over 12 h)</span></div>
       <div class="stat"><b>0</b><span>proprioceptive sensors, markers or robot models used by the policy</span></div>
     </div>
   </div>
@@ -313,7 +313,7 @@ footer p{margin:4px 0}
       <div class="pillar">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></div>
         <h4>Continual learning with replay</h4>
-        <p>Objects are learned one stage at a time. Up to 2,000 samples per finished task are replayed (32 per batch of 64 new samples), which limits forgetting.</p>
+        <p>Objects are learned one stage at a time. Up to 2,000 samples of each finished task are stored, and every mini-batch combines 64 new samples with 32 replayed ones, which limits forgetting.</p>
       </div>
     </div>
   </div>
@@ -331,7 +331,7 @@ footer p{margin:4px 0}
       <div class="card"><video data-src="static/videos/track_rectangle.mp4" muted loop playsinline preload="none"></video><div class="cap"><b>Rectangle</b><span class="err">1.60 mm</span></div></div>
       <div class="card"><video data-src="static/videos/track_lemniscate.mp4" muted loop playsinline preload="none"></video><div class="cap"><b>Lemniscate</b><span class="err">1.87 mm</span></div></div>
     </div>
-    <p class="note reveal" style="text-align:center;margin-top:10px">Mean tracking error of SOFT-VLA per shape (3 seeds). Videos at 1× speed.</p>
+    <p class="note reveal" style="text-align:center;margin-top:10px">Per-shape error: mean over three trained models, as reported in the paper. The videos show one of the three models, at 1× speed.</p>
 
     <figure class="reveal">
       <div class="pic"><img src="static/img/fig_tracking.jpg" alt="Left: snapshots of the arm tracing a heart. Right: top-view paths of ground truth, SOFT-VLA, DP and RDT for six shapes." loading="lazy"></div>
@@ -347,7 +347,7 @@ footer p{margin:4px 0}
 
     <div class="card wide reveal">
       <video data-src="static/videos/pick_place_2x.mp4" poster="static/img/poster_pp.jpg" muted loop playsinline preload="none" controls></video>
-      <div class="cap"><b>One closed-loop episode with the final model (2× speed)</b><span>All three objects start on the table. The policy receives three instructions in sequence and puts each named object in the bowl, leaving the others in place.</span></div>
+      <div class="cap"><b>One closed-loop episode with the final model (2× speed)</b><span>All three objects start on the table. The policy receives three instructions in sequence and puts each named object in the bowl, leaving the others in place. The label at the top left shows the object named in the current instruction.</span></div>
     </div>
 
     <div class="cl reveal" style="margin-top:28px">
