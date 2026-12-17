@@ -139,13 +139,13 @@ summary { cursor: pointer; font: 600 0.95rem var(--font-display); letter-spacing
       <div class="stage" id="stage">
         <canvas id="view" aria-label="3D view of the soft arm. Drag to orbit, scroll or pinch to zoom."></canvas>
         <div class="hud" aria-hidden="true"><span id="hud-tcp">tool point —</span><span id="hud-speed">—</span></div>
-        <div class="wristlabel" id="wrist-label">wrist camera</div>
+        <div class="wristlabel" id="wrist-label">in-hand camera</div>
         <div class="loading" id="loading"><b>Loading the simulator</b><span id="loading-msg">MuJoCo physics engine, 10 MB</span></div>
       </div>
       <div class="under" style="margin-top:10px">
         <div class="chips" id="chips" aria-live="polite"></div>
         <span>Drag to orbit · scroll or pinch to zoom</span>
-        <label><input type="checkbox" id="wrist-toggle" checked> wrist camera</label>
+        <label><input type="checkbox" id="wrist-toggle" checked> in-hand camera</label>
       </div>
     </section>
 
